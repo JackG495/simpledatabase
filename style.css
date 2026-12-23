@@ -1,0 +1,70 @@
+/* style.css - custom styles for the classes table page */
+/* loaded after bootstrap in index.php so anything here wins if they clash */
+
+
+/* ---------- form layout ---------- */
+
+/* the row that holds every field + the button for one form
+   display flex = children sit side by side (row is the default direction btw)
+   flex-direction is written out anyway so its obvious what it does */
+.field-row {
+    display: flex;
+    flex-direction: row;
+
+    /* flex-start = everything lines up at the TOP
+       without this the boxes stretch to match the tallest one, so when one
+       field gets an error message the others go all weird and uneven */
+    align-items: flex-start;
+
+    /* space between each field, nicer than margins on every element */
+    gap: 12px;
+
+    /* if theres no room (small screen / edit form has loads of fields)
+       items drop onto a new line instead of getting squished */
+    flex-wrap: wrap;
+}
+
+/* one wrapper per input + its error message
+   flex column = stacks them top to bottom, so the error ends up UNDER the box
+   flex only affects DIRECT children which is why each input needs its own wrapper,
+   otherwise the error would just be another item in the row (the old side-by-side bug) */
+.field {
+    display: flex;
+    flex-direction: column;
+}
+
+
+/* ---------- error messages ---------- */
+
+/* the little red text under each input, app.js fills these in
+   moved the colour here from the inline style so its all in one place */
+.error {
+    color: red;
+    margin-top: 4px;
+}
+
+/* :empty = nothing inside it (no text yet)
+   display none so a blank error doesnt add the 4px gap and push things around
+   as soon as app.js puts text in, it shows up again by itself */
+.error:empty {
+    display: none;
+}
+
+/* ---------- classes table ---------- */
+
+/* columns: 1 ID, 2 Code, 3 Name, 4 Description, 5 Year, 6 Semester
+   the short columns should NEVER wrap, otherwise "Semester 1" splits onto 2 lines
+   when the description is long
+   nowrap = keep everything on one line, the column just gets as wide as its content */
+.table th:nth-child(1), .table td:nth-child(1),
+.table th:nth-child(2), .table td:nth-child(2),
+.table th:nth-child(5), .table td:nth-child(5),
+.table th:nth-child(6), .table td:nth-child(6) {
+    white-space: nowrap;
+}
+
+/* description is the only column allowed to wrap, so it soaks up the extra lines
+   min-width stops it getting squashed into a skinny column on smaller screens */
+.table th:nth-child(4), .table td:nth-child(4) {
+    min-width: 300px;
+}
